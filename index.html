@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mockup · Perpiacere | Estructura one-page (blanco/negro)</title>
+    <!-- Font Awesome Icons (v6 free) - se mantienen para iconografía estructural -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: solo para mantener jerarquía tipográfica limpia -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ESTILO MOCKUP BLANCO Y NEGRO: sin colores de fondo, solo texto, bordes grises muy sutiles para separación */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #000000;
+            scroll-behavior: smooth;
+        }
+
+        /* Todo el diseño en escala de grises: eliminar cualquier color de fondo, bordes en gris claro */
+        h1, h2, h3, .logo-text, .nav-links a, .btn-primary, .btn-outline {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER: borde negro inferior, fondo blanco */
+        header {
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid #000000;
+            box-shadow: none;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #000000;
+        }
+        .logo p {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #333333;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-links a:hover {
+            border-bottom: 1px solid #000;
+        }
+
+        /* Botones solo borde y texto negro (mockup) */
+        .btn-primary {
+            background: transparent;
+            border: 2px solid #000000;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: #000000;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #000000;
+            padding: 10px 28px;
+            border-radius: 40px;
+            color: #000000;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: #f0f0f0;
+        }
+
+        /* Secciones: sin colores de fondo, solo borde inferior gris claro */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #e0e0e0;
+            min-height: auto;
+        }
+
+        @media (min-width: 1024px) {
+            .hero, #quienes, #carta, #carnes-exoticas, #faqs, #contacto, .social-proof-section, #blog {
+                min-height: 500px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .hero {
+                min-height: 600px;
+            }
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-align: center;
+            color: #000000;
+            letter-spacing: -0.3px;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #2c2c2c;
+            margin-bottom: 48px;
+        }
+
+        /* Hero: sin imagen de fondo, fondo blanco puro */
+        .hero {
+            background: #ffffff;
+            padding: 100px 24px;
+            color: #000000;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            font-weight: 800;
+            color: #000;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 640px;
+            margin: 0 auto 32px;
+            color: #2c2c2c;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* carrusel solo texto, fondo blanco, borde gris */
+        .carousel-container {
+            background: #ffffff;
+            border-radius: 0px;
+            border: 1px solid #cccccc;
+            padding: 28px 20px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .carousel-slides {
+            display: flex;
+            transition: transform 0.4s ease;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            text-align: center;
+            font-weight: 500;
+            font-size: 1.25rem;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #ababab;
+            border-radius: 32px;
+            color: #000;
+        }
+        .carousel-btn {
+            background: #ffffff;
+            border: 2px solid #000000;
+            color: #000000;
+            padding: 8px 16px;
+            border-radius: 40px;
+            margin: 12px 8px 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .carousel-btn:hover {
+            background: #f5f5f5;
+        }
+
+        /* quienes somos */
+        .quienes-texto {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-align: center;
+            color: #111;
+        }
+
+        /* Grid productos estrella: tarjetas sin color, solo borde gris y sombra muy leve */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+            margin: 40px 0 32px;
+        }
+        .producto-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #d4d4d4;
+            text-align: center;
+            padding: 0 0 24px;
+        }
+        .producto-img {
+            height: 180px;
+            background-color: #f2f2f2;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f4f4f;
+            font-weight: 500;
+        }
+        .producto-card h3 {
+            margin: 20px 0 10px;
+            font-size: 1.5rem;
+            color: #000;
+        }
+        .producto-card p {
+            padding: 0 16px;
+            color: #2a2a2a;
+        }
+
+        /* iframe: escala de grises sin afectar su contenido externo, pero el contenedor borde negro */
+        .carta-embed {
+            margin: 32px 0;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid #000000;
+            background: #fff;
+        }
+        iframe {
+            width: 100%;
+            height: 520px;
+            border: none;
+            display: block;
+        }
+
+        /* Banner carnes exoticas: mockup sin color, fondo blanco, borde negro */
+        .banner-exotico {
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 32px;
+            padding: 60px 40px;
+            color: #000000;
+            text-align: center;
+        }
+        .banner-exotico h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+        }
+
+        /* reel instagram: solo estructura en blanco y negro */
+        .reel-placeholder {
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 32px;
+            padding: 40px;
+            text-align: center;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        .fa-instagram {
+            font-size: 48px;
+            color: #000;
+        }
+
+        /* FAQs */
+        .faq-item {
+            background: #ffffff;
+            margin-bottom: 20px;
+            border-radius: 24px;
+            padding: 20px 28px;
+            border: 1px solid #c7c7c7;
+        }
+        .faq-question {
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            color: #000;
+        }
+        .faq-answer {
+            margin-top: 12px;
+            color: #2b2b2b;
+            display: none;
+        }
+        .faq-answer.show {
+            display: block;
+        }
+
+        /* contacto mapa + info (mapa mantiene sus colores, pero contenedor borde negro) */
+        .contacto-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            align-items: center;
+        }
+        .mapa {
+            flex: 1.5;
+            border-radius: 24px;
+            overflow: hidden;
+            height: 320px;
+            border: 2px solid #000000;
+        }
+        .info-contacto {
+            flex: 1;
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 28px;
+            border: 1px solid #cccccc;
+        }
+
+        /* footer: blanco/negro */
+        footer {
+            background: #ffffff;
+            color: #000000;
+            padding: 48px 24px 24px;
+            border-top: 2px solid #000000;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .footer-col h4 {
+            margin-bottom: 18px;
+            color: #000;
+            font-weight: 800;
+        }
+        .footer-col a, .footer-col p {
+            color: #1f1f1f;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #aaa;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            iframe {
+                height: 360px;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .banner-exotico {
+                padding: 40px 20px;
+            }
+        }
+
+        /* para las imágenes placeholder en mockup solo texto */
+        .img-mockup-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2c2c2c;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <h1>Perpiacere</h1>
+            <p>cocina abierta · identidad culinaria</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#quienes">Quiénes Somos</a></li>
+            <li><a href="#carta">Carta</a></li>
+            <li><a href="#carnes-exoticas">Carnes Exóticas</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- HERO (Inicio) - blanco/negro -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Tradición Italiana con Carácter Único en Barrio Brasil</h1>
+            <p>Cocina abierta, pastas artesanales, tragos de autor y sabores que desafían lo convencional.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary"><i class="fab fa-whatsapp"></i> Reservar Mesa (WhatsApp)</a>
+                <a href="#carta" class="btn-outline"><i class="fas fa-book-open"></i> Ver Carta y Precios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER CARRUSEL PROMOCIONES (mockup) -->
+    <section style="padding-top: 20px; padding-bottom: 20px; min-height: auto;">
+        <div class="container">
+            <div class="carousel-container">
+                <div class="carousel-slides" id="carouselSlides">
+                    <div class="carousel-slide">🍝 "29 de Ñoquis: 20% de Descuento en tu plato favorito. ¡Mantengamos la tradición!"</div>
+                    <div class="carousel-slide">🥃 "Especial Jack Daniel's: La combinación perfecta para encender la tarde desde las 6:00 PM."</div>
+                    <div class="carousel-slide">🍽️ "Menú Diario a la Italiana: Almuerzo completo con precio fijo para tu break de oficina."</div>
+                </div>
+                <div style="text-align: center;">
+                    <button class="carousel-btn" id="prevSlide"><i class="fas fa-chevron-left"></i> Anterior</button>
+                    <button class="carousel-btn" id="nextSlide">Siguiente <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIENES SOMOS -->
+    <section id="quienes">
+        <div class="container">
+            <h2 class="section-title">Más de 10 Años de Pasión: Primero la Olla</h2>
+            <div class="quienes-texto">
+                <p>En el corazón de Barrio Brasil, Perpiacere nació para demostrar que la verdadera cocina italiana se vive desde el respeto al tiempo y al origen. Aquí no hay secretos: nuestra cocina es abierta y cada receta lleva una historia que comenzó hace una década. Nos mueve la autenticidad, el ambiente para compartir y el amor por los detalles bien hechos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTA SECCIÓN: productos estrella + embebido -->
+    <section id="carta">
+        <div class="container">
+            <h2 class="section-title">Los Imperdibles de Perpiacere</h2>
+            <p class="section-sub">Una selección de nuestros 4 productos estrella más pedidos. Puedes revisar nuestra carta completa y actualizada interactivamente justo abajo.</p>
+            
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-img"><span class="img-mockup-text">[ imagen ilustrativa: Lasaña ]</span></div>
+                    <h3>Lasaña de la Casa</h3>
+                    <p>Capas de pasta artesanal, bolognesa premium y abundante queso gratinado.</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-img"><span class="img-mockup-text">[ imagen: Tabla de Carnes ]</span></div>
+                    <h3>Tabla de Carnes</h3>
+                    <p>La selección ideal de cortes premium para compartir en pareja o celebrar cumpleaños.</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-img"><span class="img-mockup-text">[ imagen: Pizza Parmesana ]</span></div>
+                    <h3>Pizza Parmesana</h3>
+                    <p>Masa madurada, salsa de tomates naturales y el toque inigualable del parmesano.</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-img"><span class="img-mockup-text">[ imagen: Menú Diario ]</span></div>
+                    <h3>Menú Diario a la Italiana</h3>
+                    <p>Cambia todos los días. Almuerzo ejecutivo de calidad con precio fijo.</p>
+                </div>
+            </div>
+            <p style="text-align: center; font-weight: 500; margin: 10px 0 20px;">🍝 Explora todos nuestros platos, tragos y precios a continuación:</p>
+            
+            <!-- iframe carta (mantiene contenido externo, pero contenedor mockup) -->
+            <div class="carta-embed">
+                <iframe src="https://showspace.cl/perpiacere" title="Carta completa Perpiacere - menú actualizado"></iframe>
+            </div>
+            <div style="text-align: center; font-size: 0.9rem; color: #333;">*Carta dinámica actualizada diariamente: pastas, carnes exóticas, tragos y ejecutivo.</div>
+        </div>
+    </section>
+
+    <!-- BANNER CARNES EXÓTICAS (blanco/negro) -->
+    <section id="carnes-exoticas">
+        <div class="container">
+            <div class="banner-exotico">
+                <h2>🔥 Alta Cocina Salvaje: Sabores Exóticos</h2>
+                <p style="max-width: 700px; margin: 18px auto 0; font-size: 1.1rem;">Rompemos el mito de que la comida italiana es solo pasta común. Nos atrevemos a ir más allá con materias primas premium de proveedores locales seleccionados. Descubre nuestra propuesta vanguardista basada en carnes de Jabalí, Ciervo, Pato, Salmón y pescados selectos preparados con técnicas tradicionales. ¡Atrévete a probar una experiencia diferente!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF: REEL INSTAGRAM (estructura) -->
+    <section class="social-proof-section">
+        <div class="container">
+            <h2 class="section-title">Vive la Experiencia #Perpiacere</h2>
+            <p class="section-sub">Síguenos en <strong>@perpiacererestobar</strong> y etiqueta tus momentos con nosotros.</p>
+            <div class="reel-placeholder">
+                <i class="fab fa-instagram"></i>
+                <span style="font-weight: 600;">✨ Últimos Reels y momentos ✨</span>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 12px;">
+                    <span style="background:#f7f7f7; padding: 6px 18px; border-radius: 60px; border:1px solid #aaa;">🍝 Fetuccini Amore</span>
+                    <span style="background:#f7f7f7; padding: 6px 18px; border-radius: 60px; border:1px solid #aaa;">🎉 Cumpleaños vibrantes</span>
+                    <span style="background:#f7f7f7; padding: 6px 18px; border-radius: 60px; border:1px solid #aaa;">🍹 Tragos de autor</span>
+                </div>
+                <p style="margin-top: 18px;"><i class="fas fa-play-circle"></i> Contenido dinámico: ambiente nocturno, parejas, el famoso Fetuccini en rueda de parmesano.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (FAQs) -->
+    <section id="faqs">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="faq-item">
+                <div class="faq-question">¿Qué tan abundantes son los platos? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Nos caracteriza la abundancia y la transparencia. Cuidamos rigurosamente el gramaje de cada plato para asegurarnos de que disfrutes de una comida contundente y deliciosa de principio a fin.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">¿Qué diferencia a Perpiacere de un restaurante italiano tradicional? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Llevamos más de 10 años cocinando bajo el lema "¡Primero la olla!". Fieles a la tradición pero vanguardistas en la propuesta, integramos carnes exóticas como conejo, caballo o jabalí, ofreciendo una experiencia gastronómica que no encontrarás en ningún otro lugar de la zona.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">¿Tienen opciones para eventos o celebraciones? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">¡Sí! Somos el lugar favorito de Barrio Brasil para celebrar cumpleaños, aniversarios o cenas de empresa, especialmente en nuestro ambiente nocturno a partir de las 6:00 PM.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG (nuevo) mockup -->
+    <section id="blog">
+        <div class="container">
+            <h2 class="section-title">Nuestro Blog: Historias & Sabores</h2>
+            <p class="section-sub">Descubre artículos, eventos y novedades de la cocina abierta de Perpiacere</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+                <div style="background: #ffffff; border: 1px solid #ccc; border-radius: 28px; padding: 24px;">
+                    <i class="fas fa-cheese" style="font-size: 2.2rem; color:#000;"></i>
+                    <h3 style="margin: 16px 0 8px;">La tradición del Ñoqui del 29</h3>
+                    <p>Cada mes celebramos el ñoqui con descuentos y recetas especiales. Conoce el origen de esta costumbre italiana.</p>
+                </div>
+                <div style="background: #ffffff; border: 1px solid #ccc; border-radius: 28px; padding: 24px;">
+                    <i class="fas fa-wine-bottle" style="font-size: 2.2rem; color:#000;"></i>
+                    <h3 style="margin: 16px 0 8px;">Coctelería de autor & destilados</h3>
+                    <p>Descubre cómo creamos tragos únicos con whisky y licores artesanales para la noche santiaguina.</p>
+                </div>
+                <div style="background: #ffffff; border: 1px solid #ccc; border-radius: 28px; padding: 24px;">
+                    <i class="fas fa-drumstick-bite" style="font-size: 2.2rem; color:#000;"></i>
+                    <h3 style="margin: 16px 0 8px;">Jabalí y Ciervo: sabores audaces</h3>
+                    <p>Te invitamos a conocer el proceso de nuestras carnes exóticas, desde el productor local hasta tu mesa.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn-outline">📖 Ver todas las entradas del blog →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN Y CONTACTO -->
+    <section id="contacto">
+        <div class="container">
+            <h2 class="section-title">¿Dónde Encontrarnos?</h2>
+            <div class="contacto-wrapper">
+                <div class="mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3326.3626373529525!2d-70.67552608479644!3d-33.447897080773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662c59c7fcbd96f%3A0xa1c3f7c6b7a5a6e0!2sBarrio%20Brasil%2C%20Santiago%2C%20Regi%C3%B3n%20Metropolitana!5e0!3m2!1ses!2scl!4v1678900000000!5m2!1ses!2scl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="info-contacto">
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Dirección:</strong> Compañía de Jesús 1890, Barrio Brasil, Santiago Centro.</p>
+                    <p><i class="fas fa-subway"></i> <strong>¡A pasos del Metro!</strong> Estación Cumming (Línea 5) a solo media cuadra.</p>
+                    <p><i class="fas fa-phone-alt"></i> <strong>Reservas:</strong> +56 9 1234 5678 (vía WhatsApp)</p>
+                    <p><i class="fas fa-clock"></i> Horario: Lun a Sáb 10:00 - 00:00, Dom 10:00 - 18:00</p>
+                    <a href="#" class="btn-primary" style="margin-top: 16px; display: inline-block;"><i class="fab fa-whatsapp"></i> Agendar mesa</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Perpiacere</h4>
+            <p>Cocina Abierta e Identidad Culinaria en Santiago Centro. Tradición y vanguardia.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Horarios - SEO Local</h4>
+            <p>Lunes a Sábado: 10:00 AM - 12:00 AM</p>
+            <p>Domingo: 10:00 AM - 06:00 PM</p>
+        </div>
+        <div class="footer-col">
+            <h4>Enlaces rápidos</h4>
+            <a href="#inicio">Inicio</a>
+            <a href="#quienes">Quiénes Somos</a>
+            <a href="#carta">Carta</a>
+            <a href="#carnes-exoticas">Carnes Exóticas</a>
+            <a href="#faqs">FAQs</a>
+            <a href="#blog">Blog</a>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 Perpiacere Restobar. Todos los derechos reservados. | Mockup estructura.
+    </div>
+</footer>
+
+<script>
+    // carrusel promociones
+    const slides = document.getElementById('carouselSlides');
+    const slideItems = document.querySelectorAll('.carousel-slide');
+    let currentIdx = 0;
+    const total = slideItems.length;
+    function updateCarousel() {
+        if(slides) slides.style.transform = `translateX(-${currentIdx * 100}%)`;
+    }
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    if(prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+            currentIdx = (currentIdx - 1 + total) % total;
+            updateCarousel();
+        });
+        nextBtn.addEventListener('click', () => {
+            currentIdx = (currentIdx + 1) % total;
+            updateCarousel();
+        });
+    }
+    // FAQ acordeon
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+            const answer = question.nextElementSibling;
+            answer.classList.toggle('show');
+            const icon = question.querySelector('i');
+            if(icon) {
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            }
+        });
+    });
+    // smooth scroll
+    document.querySelectorAll('.nav-links a, .btn-outline[href="#carta"], .footer-col a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+    // botones whatsapp mockup
+    const whatsBtns = document.querySelectorAll('.btn-primary');
+    whatsBtns.forEach(btn => {
+        if(btn.innerText.includes('WhatsApp') || btn.innerText.includes('Agendar')) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("Simulación de enlace a WhatsApp (mockup presentación)");
+            });
+        }
+    });
+    const verCarta = document.querySelector('.hero-buttons .btn-outline');
+    if(verCarta && verCarta.getAttribute('href') === '#carta') {
+        verCarta.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('carta').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+</script>
+</body>
+</html>
